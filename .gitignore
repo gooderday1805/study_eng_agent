@@ -1,0 +1,19 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Secrets (API key Gemini...)
+.env
+.env.*
+
+# Dữ liệu và log của agent
+data_toeic/
+traces/
+*.jsonl
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
