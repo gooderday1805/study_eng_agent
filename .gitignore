@@ -12,6 +12,7 @@ __pycache__/
 data_toeic/
 traces/
 *.jsonl
+self_study/
 
 # Editor / OS
 .vscode/
