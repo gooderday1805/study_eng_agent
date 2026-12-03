@@ -13,6 +13,8 @@ data_toeic/
 traces/
 *.jsonl
 self_study/
+sua_do_an/
+
 
 # Editor / OS
 .vscode/

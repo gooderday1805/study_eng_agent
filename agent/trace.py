@@ -32,15 +32,18 @@ class Tracer:
         if event not in EVENTS:
             raise ValueError(f"event không hợp lệ: {event!r}, phải thuộc {sorted(EVENTS)}")
 
-        clashes = RESERVED_KEYS & data.keys()
+        clashes = []
+        for key in data:
+            if key in RESERVED_KEYS:
+                clashes.append(key)
         if clashes:
-            raise ValueError(f"không được ghi đè khoá dành riêng: {sorted(clashes)}")
+            raise    ValueError(f"không được ghi đè khoá dành riêng: {sorted(clashes)}")
 
         self.events.append({
             "ts": now().isoformat(),
             "run_id": self.run_id,
             "event": event,
-            **data,                 # thông tin thêm, trải phẳng: name="lookup_word", ok=True
+            **data,
         })
 
     def names(self) -> list[str]:
